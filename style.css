@@ -1,0 +1,83 @@
+body {
+margin: 0;
+font-family: 'Segoe UI', sans-serif;
+background: #0b132b;
+color: #eaeaea;
+}
+
+
+header {
+background: linear-gradient(90deg,#1c2541,#3a86ff);
+padding: 25px;
+text-align: center;
+}
+
+
+nav {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+background: #111827;
+}
+
+
+nav a {
+padding: 12px 16px;
+color: #00ff9d;
+text-decoration: none;
+font-weight: bold;
+}
+
+
+nav a:hover { background: #1f2933; }
+
+
+section { padding: 40px; text-align: center; }
+
+
+input, textarea {
+width: 80%;
+max-width: 500px;
+padding: 12px;
+margin: 10px;
+border-radius: 6px;
+border: none;
+}
+
+
+button {
+background: #00ff9d;
+padding: 12px 25px;
+border: none;
+font-size: 16px;
+cursor: pointer;
+}
+
+
+.safe { color: #00ff9d; }
+.warn { color: #ffd166; }
+.danger { color: #ef233c; }
+
+
+.stats div {
+margin: 10px;
+font-size: 18px;
+}
+
+
+footer {
+background: #111827;
+padding: 12px;
+text-align: center;
+}
+.light-mode {
+background: #f4f4f4;
+color: #111;
+}
+
+
+.theme-btn {
+background: #111;
+color: #00ff9d;
+margin-top: 10px;
+}

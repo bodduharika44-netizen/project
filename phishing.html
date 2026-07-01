@@ -1,0 +1,240 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phishing Email Analyzer | Cyber Threat Shield</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #00e5ff;
+    --secondary: #22c55e;
+    --text-dark: #e5e7eb;
+    --text-light: #0f172a;
+    --glass: rgba(255, 255, 255, 0.08);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, rgba(0,229,255,0.15), transparent 40%),
+        linear-gradient(180deg, #020617, #020617),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0,229,255,0.05) 0px,
+            rgba(0,229,255,0.05) 1px,
+            transparent 1px,
+            transparent 80px
+        );
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+}
+
+body.light {
+    background:
+        radial-gradient(circle at top, rgba(0,229,255,0.2), transparent 40%),
+        linear-gradient(180deg, #e0f2fe, #f8fafc);
+    color: var(--text-light);
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, 0.55);
+    border-bottom: 1px solid rgba(0,229,255,0.2);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+}
+
+nav a {
+    margin: 0 14px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.theme-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: block;
+    margin: 20px auto;
+    width: fit-content;
+    text-align: center;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0,229,255,0.3);
+}
+
+/* PHISHING SECTION */
+.phishing-section {
+    max-width: 600px;
+    margin: 120px auto;
+    padding: 40px;
+    background: var(--glass);
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0,229,255,0.25);
+}
+
+.phishing-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+.phishing-section textarea {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    margin-bottom: 20px;
+    font-size: 15px;
+    resize: none;
+}
+
+.phishing-section button {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg, #00e5ff, #38bdf8);
+}
+
+#emailResult {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ Securex </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="malicious.html">Malicious Link</a>
+        <a href="phishing.html">Phishing</a>
+        <a href="password.html">Password</a>
+        <a href="website.html">Website Scan</a>
+        <a href="feedback.html">Feedback</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<a href="index.html" class="back-btn">⬅ Back to Home</a>
+
+<!-- PHISHING ANALYZER -->
+<section class="phishing-section">
+    <h2>📧 Phishing Email Analyzer</h2>
+    <textarea id="email" rows="6" placeholder="Paste email content here..."></textarea>
+    <button onclick="analyzeEmail()">Analyze Email</button>
+    <p id="emailResult"></p>
+</section>
+
+<!-- SAFETY TIPS (ADDED) -->
+<section class="phishing-section" style="margin-top: 20px;">
+    <h2>Safety Tips to Avoid Phishing Emails</h2>
+    <p>• Do not click links from unknown senders</p>
+    <p>• Always verify the sender’s email address</p>
+    <p>• Avoid downloading attachments from suspicious emails</p>
+    <p>• Enable two-factor authentication (2FA)</p>
+    <p>• Report phishing emails to your email provider</p>
+</section>
+
+<footer>
+    © 2026 Cyber Threat Shield | Secure the Digital World
+</footer>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+/* SIMPLE PHISHING CHECK */
+function analyzeEmail() {
+    const email = document.getElementById("email").value.toLowerCase();
+    const result = document.getElementById("emailResult");
+
+    if (email.includes("verify") || email.includes("urgent") || email.includes("click")) {
+        result.textContent = "⚠️ Potential Phishing Email Detected";
+        result.style.color = "orange";
+    } else {
+        result.textContent = "✅ Email Looks Safe";
+        result.style.color = "lime";
+    }
+}
+</script>
+
+</body>
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+function analyzeEmail() {
+    const emailText = document.getElementById("email").value.trim();
+    const result = document.getElementById("emailResult");
+
+    // If input is empty or very short, treat as unsafe
+    if (!emailText || emailText.length < 5) {
+        result.textContent = "⚠️ It is not safe";
+        result.style.color = "orange";
+        return;
+    }
+
+    const textLower = emailText.toLowerCase();
+
+    // Check for common phishing keywords
+    const phishingKeywords = ["verify", "urgent", "click", "password", "account", "login", "update", "confirm"];
+
+    const found = phishingKeywords.some(word => textLower.includes(word));
+
+    if (found) {
+        result.textContent = "⚠️ Potential Phishing Email Detected";
+        result.style.color = "orange";
+    } else {
+        result.textContent = "✅ Email Looks Safe";
+        result.style.color = "lime";
+    }
+}
+</script>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malicious Link Detector | Cyber Threat Shield</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #00e5ff;
+    --secondary: #22c55e;
+    --text-dark: #e5e7eb;
+    --text-light: #0f172a;
+    --glass: rgba(255, 255, 255, 0.08);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, rgba(0,229,255,0.15), transparent 40%),
+        linear-gradient(180deg, #020617, #020617),
+        repeating-linear-gradient(
+            90deg,
+            rgba(0,229,255,0.05) 0px,
+            rgba(0,229,255,0.05) 1px,
+            transparent 1px,
+            transparent 80px
+        );
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+}
+
+body.light {
+    background:
+        radial-gradient(circle at top, rgba(0,229,255,0.2), transparent 40%),
+        linear-gradient(180deg, #e0f2fe, #f8fafc);
+    color: var(--text-light);
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, 0.55);
+    border-bottom: 1px solid rgba(0,229,255,0.2);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+}
+
+nav a {
+    margin: 0 14px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.theme-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: block;
+    margin: 20px auto;
+    width: fit-content;
+    text-align: center;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 20px rgba(0,229,255,0.3);
+}
+
+/* MALICIOUS SECTION */
+.malicious-section {
+    max-width: 600px;
+    margin: 120px auto;
+    padding: 40px;
+    background: var(--glass);
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(0,229,255,0.25);
+}
+
+.malicious-section h2 {
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+.malicious-section input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    margin-bottom: 20px;
+    font-size: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+}
+
+.malicious-section button {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    background: linear-gradient(135deg, #00e5ff, #38bdf8);
+}
+
+#urlResult {
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ Securex </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="malicious.html">Malicious Link</a>
+        <a href="phishing.html">Phishing</a>
+        <a href="password.html">Password</a>
+        <a href="website.html">Website Scan</a>
+        <a href="feedback.html">Feedback</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<a href="index.html" class="back-btn">⬅ Back to Home</a>
+
+<!-- MALICIOUS LINK DETECTOR -->
+<section class="malicious-section">
+    <h2>🔗 Malicious Link Detector</h2>
+    <input id="url" type="text" placeholder="Enter URL to scan">
+    <button onclick="scanURL()">Scan URL</button>
+    <p id="urlResult"></p>
+</section>
+
+<!-- SAFETY TIPS -->
+<section class="malicious-section" style="margin-top: 20px;">
+    <h2>Safety Tips to Avoid Malicious Links</h2>
+    <p>• Always verify the URL before clicking.</p>
+    <p>• Avoid clicking links from unknown or suspicious sources.</p>
+    <p>• Use antivirus and browser security tools.</p>
+    <p>• Never enter login details on suspicious websites.</p>
+    <p>• If a message looks too urgent or threatening, do not click the link.</p>
+</section>
+
+<footer>
+    © 2026 Cyber Threat Shield | Secure the Digital World
+</footer>
+</body>
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+function scanURL() {
+    const urlInput = document.getElementById("url").value.trim();
+    const result = document.getElementById("urlResult");
+
+    // If input is empty
+    if (!urlInput) {
+        result.textContent = "⚠️ It is not safe";
+        result.style.color = "orange";
+        return;
+    }
+
+    // Simple URL validation: must contain at least one dot (.) and no spaces
+    if (!urlInput.includes('.') || urlInput.includes(' ')) {
+        result.textContent = "⚠️ It is not safe";
+        result.style.color = "orange";
+        return;
+    }
+
+    // Check for suspicious words
+    const lowerURL = urlInput.toLowerCase();
+    if (lowerURL.includes("login") || lowerURL.includes("secure") || lowerURL.includes("verify")) {
+        result.textContent = "⚠️ It is not safe";
+        result.style.color = "orange";
+        return;
+    }
+
+    // Otherwise, looks safe
+    result.textContent = "✅ It looks like safe link";
+    result.style.color = "lime";
+}
+</script>
+</html>
